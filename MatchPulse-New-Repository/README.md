@@ -1,39 +1,41 @@
-# MatchPulse — bilingual football platform
+# MatchPulse — polished bilingual football app
 
-This package rebuilds the supplied SportPredict project under the new MatchPulse brand.
+This is a replacement package for the existing MatchPulse repository folder.
 
-## Included
-- Live/upcoming fixtures, featured matches and match analysis via API-Football
-- Recent form, head-to-head, available odds and league standings
-- Member accounts, premium access, admin tools and manual payment requests
-- Neon PostgreSQL persistence
-- English / French language selector
-- Adsterra 160 × 600 right sidebar on desktop; moves below content on screens up to 900px
-- Original bottom Adsterra placement retained
-- MatchPulse SEO title and description
+## UX and API changes in this build
+- Today's actual fixture feed is the primary homepage content, visible immediately.
+- Removed the unsupported API-Football `next` parameter. Featured selection now uses the date-based fixtures request.
+- No public-facing provider-plan or subscription-parameter error text is shown in the main match feed.
+- Larger, more readable typography and more compact spacing.
+- Long educational and FAQ content is collapsed by default to reduce scrolling.
+- Existing navigation, account, premium, admin, standings, match-analysis and payment workflows are retained.
 
-## New GitHub repository
-1. Extract this ZIP.
-2. Upload the contents of the `sportpredict-upgrade` folder to the root of your new repository.
-3. Create a Render Web Service connected to that repository.
-4. Build command: `npm install`. Start command: `npm start`.
-5. Set the environment variables below and deploy.
+## Update the existing GitHub repository
+1. Download and extract this ZIP.
+2. Open the existing repository's inner `MatchPulse-New-Repository` folder.
+3. Replace its `public`, `server.js`, `README.md`, `package.json`, and `render.yaml` with the matching files from this ZIP.
+4. Commit the changes to the `main` branch.
+5. Render should auto-deploy if auto-deploy is enabled. Otherwise use Manual Deploy.
 
-## Required Render environment variables
-- `DATABASE_URL` — existing Neon PostgreSQL pooled connection string
-- `ADMIN_PASSWORD` — strong admin password
-- `API_FOOTBALL_KEY` — API-Football key
-- `NODE_ENV` — `production`
+## Render settings
+- Root directory: `MatchPulse-New-Repository`
+- Build command: `npm install`
+- Start command: `npm start`
 
-Optional: `PGSSL` (leave unset for Neon TLS) and `PGPOOL_MAX` (default 5).
+Keep the existing Render environment variables:
+- `DATABASE_URL`
+- `ADMIN_PASSWORD`
+- `API_FOOTBALL_KEY`
+- `NODE_ENV=production`
 
-## Credentials and existing data
-Private credentials are not embedded in the ZIP. Add them in Render environment settings; never commit `.env` or secret keys to GitHub. The backend retains the same environment variable names and database schema. To keep existing members and predictions, connect the new Render service to the same Neon database. Do not reset or delete that database.
+Do not reset the Neon database or commit any secret values.
 
-The existing FCFA plan prices, Wave / Orange Money receiving number and WhatsApp manual payment-confirmation workflow remain in `server.js`. Verify them before launch. Payments are manually reviewed, not automatically processed.
+## Important API note
+The homepage uses the date-based fixtures request instead of the unsupported `next` query parameter. The live tab still uses the provider's live-fixtures request; if that data is not available to the account, it should be checked with the current API subscription and can be switched to a date-based live filter. No fixture data is invented.
 
-## Adsterra
-The supplied 160 × 600 sidebar unit is included. The original bottom unit is preserved. Ad delivery depends on publisher/domain approval and the ad network.
+## Verification performed
+- `node --check server.js`
+- `node --check` on the inline browser JavaScript
+- `npm run check`
 
-## Local checks
-Node.js 20+, then `npm install`, `npm run check`, `npm start`. A valid `DATABASE_URL` is required for server startup.
+These are code/syntax checks. A live end-to-end test still requires the deployed Render service, API-Football account, database and browser testing.

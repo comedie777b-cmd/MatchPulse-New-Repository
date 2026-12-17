@@ -276,9 +276,12 @@ const server = http.createServer(async (req, res) => {
             return send(res, 200, data);
           }
           if (r === 'football/featured' && req.method === 'GET') {
-            const data = await footballApi('fixtures', { next: 50, timezone: 'Africa/Dakar' }, 5 * 60 * 1000);
+            const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Dakar' }).format(new Date());
+            const data = await footballApi('fixtures', { date: today, timezone: 'Africa/Dakar' }, 60 * 1000);
             const priority = new Map([[2,1],[3,2],[848,3],[39,4],[140,5],[135,6],[78,7],[61,8],[13,9],[45,10],[143,11],[253,12],[307,13],[6,14]]);
-            const rows = (data.response || []).slice().sort((a,b) => {
+            const available = data.response || [];
+            const priorityRows = available.filter(x => priority.has(Number(x.league && x.league.id)));
+            const rows = (priorityRows.length ? priorityRows : available).slice().sort((a,b) => {
               const ap=priority.get(Number(a.league&&a.league.id))||99, bp=priority.get(Number(b.league&&b.league.id))||99;
               return ap!==bp ? ap-bp : new Date((a.fixture&&a.fixture.date)||0)-new Date((b.fixture&&b.fixture.date)||0);
             });

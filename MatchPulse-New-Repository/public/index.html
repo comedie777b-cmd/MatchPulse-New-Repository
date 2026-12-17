@@ -118,6 +118,41 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 @media(max-width:900px){.content-layout{grid-template-columns:1fr}.ad-sidebar{width:100%;min-height:0;margin:14px 0 0}.ad-sidebar iframe{max-width:100%!important}}
 @media(max-width:650px){.shell{padding:0 14px}.language-switch{order:3}.top{height:auto;min-height:66px;flex-wrap:wrap;padding:8px 0}.top .nav{gap:4px}.top .nav .btn{padding:7px 8px;font-size:11px}}
 
+
+/* MatchPulse UX refinement: readable type, compact first viewport, restrained vertical rhythm */
+body{font-size:15px;line-height:1.5}
+.page-intro{padding:12px 0 10px}
+.page-intro h1{font-size:clamp(25px,3vw,34px);line-height:1.15}
+.page-intro p{font-size:14px;line-height:1.45}
+.searchbar{margin:0 0 9px}
+.searchbox input{font-size:15px;padding:11px 14px 11px 40px}
+.filter-row{margin:0 0 9px}
+.filter-row .btn{font-size:13px;padding:9px 13px}
+.feed{gap:10px}
+.match{padding:14px}
+.matchtop,.league{font-size:12px}
+.team{font-size:15px}
+.match .btn{font-size:13px;min-height:38px}
+.ad-sidebar{margin-top:10px}
+.ad-sidebar .ad-label{font-size:10px;letter-spacing:.08em}
+.panel p,.info-card p,.faq-list details p{font-size:14px;line-height:1.6}
+.section-head h2{font-size:19px}
+.btn{font-size:13px;min-height:38px}
+.top{min-height:68px}
+.app-nav{min-height:52px}
+@media(max-width:900px){
+ .content-layout{grid-template-columns:minmax(0,1fr)}
+ .ad-sidebar{min-height:0;padding:8px}
+ .ad-sidebar iframe{max-width:100%!important}
+}
+@media(max-width:650px){
+ .page-intro{align-items:flex-start}
+ .page-intro p{max-width:36ch}
+ .feed{grid-template-columns:1fr}
+ .trust-strip{grid-template-columns:1fr}
+ .top .nav .btn{font-size:12px}
+}
+
 </style></head>
 <body><div class="shell">
 <header class="top">
@@ -143,21 +178,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
     <div class="live" id="football-status">● FOOTBALL CENTRE</div>
   </div>
 
-  <div class="trust-strip" aria-label="SportPredict information">
-    <div class="trust-item"><span class="trust-icon">⚽</span><div><strong>Real football fixtures</strong><small>Data from API-Football</small></div></div>
-    <div class="trust-item"><span class="trust-icon">◷</span><div><strong>Dakar local time</strong><small>Clear kickoff information</small></div></div>
-    <div class="trust-item"><span class="trust-icon">✓</span><div><strong>Honest analysis</strong><small>No guaranteed-win claims</small></div></div>
-  </div>
-
   <section id="matches-view">
-    <section class="featured-wrap" aria-labelledby="featured-title">
-      <div class="featured-heading">
-        <div><h2 id="featured-title">⭐ Important matches</h2><div class="featured-sub">Major competitions and upcoming fixtures, selected automatically.</div></div>
-        <button class="btn" onclick="loadFeaturedMatches()">↻ Update</button>
-      </div>
-      <div id="featured-feed" class="featured-grid"><div class="muted">Loading important matches…</div></div>
-      <div class="featured-sub" id="featured-updated" style="margin-top:10px">Fixture information supplied by API-Football.</div>
-    </section>
     <section id="match-analysis" class="panel analysis-panel hidden" aria-live="polite">
       <div class="section-head"><div><h2 id="analysis-title">Match analysis</h2><div class="featured-sub" id="analysis-subtitle">Real match data</div></div><button class="btn" onclick="closeMatchAnalysis()">Close</button></div>
       <div id="analysis-content"><div class="muted">Select a match to load its analysis.</div></div>
@@ -176,23 +197,23 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
     <section id="football-center">
       <div id="football-feed" class="feed"><div class="muted">Loading football fixtures…</div></div>
       <div class="pager" id="football-pager"></div>
-      <div class="muted" style="font-size:10px;margin-top:12px">Fixtures and scores provided by API-Football. Coverage depends on competition availability and your API plan.</div>
+      <div class="muted" style="font-size:10px;margin-top:12px">Match schedules and scores · Times shown in Dakar time.</div>
     </section>
   </section>
 
-  <section class="panel" aria-labelledby="how-title">
+  <details class="panel compact-extra"><summary class="section-head"><h2 id="how-title">Make sense of every match</h2><span class="tag">Free guide · Open</span></summary>
     <div class="section-head"><h2 id="how-title">Make sense of every match</h2><span class="tag">Free guide</span></div>
     <div class="info-grid">
       <article class="info-card"><h3>① Check recent form</h3><p>Look at recent results, goals scored and conceded, and home-versus-away performance.</p></article>
       <article class="info-card"><h3>② Compare the context</h3><p>Consider the competition, match importance, team news and whether reliable data is available.</p></article>
       <article class="info-card"><h3>③ Understand the risk</h3><p>A probability is an estimate, not a promise. Avoid bets when the evidence is weak or unclear.</p></article>
     </div>
-  </section>
+  </details>
 
-  <section class="panel" aria-labelledby="faq-title">
+  <details class="panel compact-extra"><summary class="section-head"><h2 id="faq-title">Frequently asked questions</h2><span class="tag">Help · Open</span></summary>
     <div class="section-head"><h2 id="faq-title">Frequently asked questions</h2></div>
     <div class="faq-list">
-      <details><summary>Does SportPredict guarantee winning bets?</summary><p>No. Football is uncertain. Analysis can help visitors understand available information, but it cannot guarantee a result or remove the risk of losing money.</p></details>
+      <details><summary>Does MatchPulse guarantee winning bets?</summary><p>No. Football is uncertain. Analysis can help visitors understand available information, but it cannot guarantee a result or remove the risk of losing money.</p></details>
       <details><summary>Where do fixtures and scores come from?</summary><p>Football fixtures and scores are retrieved from API-Football. Coverage and update frequency depend on the competition and the data provider's plan.</p></details>
       <details><summary>What should I do if the information is incomplete?</summary><p>Do not guess. Check the latest team news and official match information, or wait until reliable information becomes available.</p></details>
       <details><summary>Can I use SportPredict without placing a bet?</summary><p>Yes. You can use the fixture lists, live scores and league tables simply to follow football.</p></details>
@@ -242,7 +263,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
     <div class="panel" id="auth-panel" style="max-width:560px"><h3>Welcome to SportPredict</h3><p>Create an account to start your 3-day trial and access member picks.</p><button class="btn primary" onclick="showAuth('signup')">Create free account</button><button class="btn" style="margin-left:7px" onclick="showAuth('login')">Sign in</button></div>
     <div class="panel hidden" id="account-panel" style="max-width:560px"><h3>Your account</h3><div id="account-info" class="muted"></div><button class="btn" style="margin-top:12px" onclick="logout()">Sign out</button></div>
     <div class="panel" style="max-width:560px"><h3>Responsible use</h3><p>Predictions are opinions, not guarantees. Sports betting involves risk. Only participate where legal and never stake money you cannot afford to lose.</p></div>
-  </section>
+  </details>
 </main>
 <aside class="ad-sidebar" id="adsterra-sidebar" aria-label="Sponsored advertisement">
   <div class="ad-label">Sponsored</div>
@@ -340,7 +361,7 @@ async function loadFeaturedMatches(){
   const root=$('featured-feed'),stamp=$('featured-updated');
   if(root)root.innerHTML='<div class="muted">Finding important fixtures…</div>';
   try{const data=await api('football/featured');renderFeaturedMatches(data.response||[]);if(stamp)stamp.textContent='Automatically selected from available upcoming fixtures · Times shown in Dakar time.';}
-  catch(e){if(root)root.innerHTML=`<div class="muted">Featured fixtures could not load: ${esc(e.message)}. All fixtures remain available below.</div>`;}
+  catch(e){if(root)root.innerHTML='<div class="muted">Top matches are temporarily unavailable. Browse today’s fixtures below.</div>'; }
 }
 function renderFootballFixtures(items){
   footballPage=1;
@@ -368,12 +389,12 @@ async function loadFootball(mode='today'){
   currentFootballMode=mode;
   const root=$('football-feed'),status=$('football-status');root.innerHTML='<div class="muted">Loading matches…</div>';status.textContent='● UPDATING';
   try{const path=mode==='live'?'football/live':'football/fixtures?date='+encodeURIComponent(footballDateOffset(mode==='tomorrow'?1:0));const data=await api(path);renderFootballFixtures(data.response||[]);status.textContent='● FOOTBALL CENTRE'}
-  catch(e){root.innerHTML='<div class="notice error">'+esc(e.message)+'</div>';status.textContent='● DATA UNAVAILABLE'}
+  catch(e){root.innerHTML='<div class="panel muted">Match data is temporarily unavailable. Please try again shortly.</div>';status.textContent='● READY'}
 }
 async function loadFootballLeagues(){
   const select=$('football-league');
   try{const data=await api('football/leagues');const options=(data.response||[]).map(x=>{const l=x.league||{},season=(x.seasons||[]).filter(y=>y.current).slice(-1)[0]||(x.seasons||[]).slice(-1)[0];return season&&l.id?{value:`${l.id}|${season.year}`,label:`${l.name||'League'}${x.country&&x.country.name?' · '+x.country.name:''} (${season.year})`}:null}).filter(Boolean);select.innerHTML='<option value="">Select a competition</option>'+options.map(o=>`<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');if(!options.length)select.innerHTML='<option value="">No current leagues available</option>'}
-  catch(e){select.innerHTML='<option value="">'+esc(e.message)+'</option>'}
+  catch(e){select.innerHTML='<option value="">Competitions are temporarily unavailable</option>'}
 }
 async function loadFootballStandings(){
   const value=$('football-league').value,root=$('football-standings');
@@ -405,7 +426,7 @@ function showView(view){
   const views={matches:'matches-view',predictions:'predictions-view',standings:'standings-view',premium:'premium-view',account:'account-view'};
   Object.entries(views).forEach(([key,id])=>$(id).classList.toggle('hidden',key!==view));
   document.querySelectorAll('.app-nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
-  const titles={matches:['Find your match','Live scores, today’s fixtures and upcoming games — all in one place.'],predictions:['Today’s predictions','Clear picks, confidence levels and transparent results.'],standings:['League standings','Check the table for your favourite competition.'],premium:['Premium membership','Get access to member-only match analysis.'],account:['Your account','Manage your SportPredict membership.']};
+  const titles={matches:['Find your match','Live scores, today’s fixtures and upcoming games — all in one place.'],predictions:['Today’s predictions','Clear picks, confidence levels and transparent results.'],standings:['League standings','Check the table for your favourite competition.'],premium:['Premium membership','Get access to member-only match analysis.'],account:['Your account','Manage your MatchPulse membership.']};
   $('page-title').textContent=titles[view][0];$('page-subtitle').textContent=titles[view][1];applyViewLanguage(view);
   if(view==='standings')loadFootballLeagues();
   if(view==='premium'&&!paymentConfig)updatePaymentInstructions();
@@ -434,17 +455,17 @@ async function shareMatchPulse(){
 
 const MATCHPULSE_I18N = {
  en:{signIn:'Sign in',join:'Join free',admin:'Admin',share:'↗ Share',matches:'⚽ Matches',predictions:'✦ Predictions',standings:'▤ Standings',premium:'♛ Premium',account:'◉ Account',
- titleMatches:'Find your match',subMatches:'Live scores, today’s fixtures and upcoming games — all in one place.',
+ titleMatches:'Today’s football',subMatches:'Live scores and today’s fixtures, organized in one clear view.',
  titlePredictions:'Today’s predictions',subPredictions:'Clear picks, confidence levels and transparent results.',
  titleStandings:'League standings',subStandings:'Check the table for your favourite competition.',
  titlePremium:'Premium membership',subPremium:'Get access to member-only match analysis.',titleAccount:'Your account',subAccount:'Manage your MatchPulse membership.',
  today:'Today',live:'🔴 Live now',tomorrow:'Tomorrow',search:'Search a team, league or country…',centre:'● FOOTBALL CENTRE',
- featured:'⭐ Important matches',featuredSub:'Major competitions and upcoming fixtures, selected automatically.',update:'↻ Update',
- trust1:'Real football fixtures',trust1s:'Data from API-Football',trust2:'Dakar local time',trust2s:'Clear kickoff information',trust3:'Honest analysis',trust3s:'No guaranteed-win claims',
+ featured:'⭐ Top matches today',featuredSub:'The most relevant matches scheduled for today.',update:'↻ Update',
+ trust1:'Real football fixtures',trust1s:'Verified match data',trust2:'Dakar local time',trust2s:'Clear kickoff information',trust3:'Honest analysis',trust3s:'No guaranteed-win claims',
  how:'Make sense of every match',faq:'Frequently asked questions',responsible:'Football first. Your wellbeing comes first too.',
  responsibleText:'MatchPulse is for information and entertainment, not a way to make income. Never chase losses, borrow to bet, or stake money needed for essentials. Take a break if betting feels difficult to control.',sponsored:'Sponsored'},
  fr:{signIn:'Connexion',join:'Créer un compte',admin:'Admin',share:'↗ Partager',matches:'⚽ Matchs',predictions:'✦ Pronostics',standings:'▤ Classements',premium:'♛ Premium',account:'◉ Compte',
- titleMatches:'Trouvez votre match',subMatches:'Scores en direct, matchs du jour et prochaines rencontres au même endroit.',
+ titleMatches:'Football aujourd’hui',subMatches:'Scores en direct et matchs du jour, réunis dans une vue claire.',
  titlePredictions:'Pronostics du jour',subPredictions:'Sélections claires, niveaux de confiance et résultats transparents.',
  titleStandings:'Classements des championnats',subStandings:'Consultez le classement de votre compétition préférée.',
  titlePremium:'Abonnement Premium',subPremium:'Accédez aux analyses réservées aux membres.',titleAccount:'Votre compte',subAccount:'Gérez votre abonnement MatchPulse.',
@@ -488,6 +509,6 @@ $('year').textContent=new Date().getFullYear();
 setLanguage(matchPulseLanguage);
 $('football-search').addEventListener('input',()=>renderFootballFixtures(footballItems));
 $('prediction-search').addEventListener('input',()=>renderFeed(predictionItems));
-updatePaymentInstructions();loadFeaturedMatches();loadFootball('today');load();
+updatePaymentInstructions();loadFootball('today');load();
 if(location.hash==='#admin'){document.getElementById('content-layout').classList.add('hidden');document.querySelector('.app-nav').classList.add('hidden');showAdmin()}window.addEventListener('hashchange',()=>{if(location.hash==='#admin'){document.getElementById('content-layout').classList.add('hidden');document.querySelector('.app-nav').classList.add('hidden');showAdmin()}else{$('admin').classList.add('hidden');document.getElementById('content-layout').classList.remove('hidden');document.querySelector('.app-nav').classList.remove('hidden')}});
 </script></body></html>
